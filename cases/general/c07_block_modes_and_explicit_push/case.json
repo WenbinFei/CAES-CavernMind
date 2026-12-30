@@ -1,0 +1,52 @@
+{
+  "id": "c07_block_modes_and_explicit_push",
+  "title": "Modal and explicit quasi-static compression of an elastoplastic block with smooth amplitude",
+  "tags": [
+    "模态",
+    "频率",
+    "显式",
+    "Explicit",
+    "塑性",
+    "平滑幅值",
+    "能量输出",
+    "C3D8R",
+    "沙漏控制",
+    "modal",
+    "frequency",
+    "plasticity",
+    "smooth amplitude",
+    "energy output",
+    "hourglass control"
+  ],
+  "keywords": [
+    "frequency",
+    "modal",
+    "explicit",
+    "plastic",
+    "smooth step",
+    "amplitude",
+    "energy",
+    "history output"
+  ],
+  "problem": "Steel block 0.1 m × 0.1 m × 0.5 m fixed at base. Find the first six natural frequencies and smoothly compress the top by 10 mm over 0.01 s in Abaqus/Explicit.",
+  "approach": [
+    "Export snip_freq.inp and snip_explicit.inp. Approve, solve and verify separately.",
+    "Modes: FrequencyStep(numEigen=6), C3D8I.",
+    "Explicit: C3D8R, ENHANCED hourglass control and smooth amplitude. Output intervals are not frame counts. Export settings do not establish double precision in a separate submission. Check the run record."
+  ],
+  "lessons": [
+    "Paired bending modes are expected for a square section, including equal first and second frequencies.",
+    "Historical explicit run: 2995 increments and stable increment about 0.000002785 s, consistent with minimum size divided by wave speed.",
+    "Both procedures use *Plastic with true stress and plastic strain starting at zero plastic strain."
+  ],
+  "verified": {
+    "f1_Hz": 324.63,
+    "f3_Hz": 1415.1,
+    "explicit_increments": 2995
+  },
+  "files": [
+    "model.py"
+  ],
+  "source": "seed",
+  "category": "general"
+}

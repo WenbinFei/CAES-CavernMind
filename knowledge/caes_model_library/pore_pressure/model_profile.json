@@ -1,0 +1,18 @@
+{
+  "id": "pore_pressure",
+  "profile_mode": "summary_only",
+  "title": "3D pore pressure and drainage",
+  "category": "seepage, pore water, underground engineering, boundaries / 渗流 孔隙水 地下工程 边界",
+  "units": "No numeric data supplied. Confirm a consistent unit system for each new project.",
+  "reliability_note": "Anonymized method summary only. No original files, solve evidence or engineering acceptance decision.",
+  "transferable": [
+    "Check pore-pressure degrees of freedom, permeability units, initial head and drains by region. Assess water balance with deformation."
+  ],
+  "do_not_copy": [
+    "Zero flow alone proves neither stability nor impermeability. Different input versions need not form a dependency."
+  ],
+  "open_questions": [
+    "When does drainage change? Can flux balance and pore-pressure evolution provide independent checks?"
+  ],
+  "release_status": "pending_author_review"
+}

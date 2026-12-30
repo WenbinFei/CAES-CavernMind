@@ -1,0 +1,2 @@
+# Mesh checks and reference solutions in system Python. Abaqus supplies its own Python.
+numpy

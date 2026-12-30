@@ -1,0 +1,55 @@
+{
+  "id": "b04_release_sequence",
+  "title": "Excavation unloading and lining activation sequence",
+  "tags": [
+    "应力释放",
+    "衬砌激活",
+    "释放系数",
+    "CPE4",
+    "平面应变",
+    "单元生死",
+    "路径敏感性",
+    "厚度方向网格",
+    "SI",
+    "stress release",
+    "lining activation",
+    "release factor",
+    "plane strain",
+    "element removal",
+    "path sensitivity",
+    "through-thickness mesh"
+  ],
+  "keywords": [
+    "stress release",
+    "lining activation",
+    "release factor",
+    "model change",
+    "CPE4",
+    "plane strain",
+    "sensitivity"
+  ],
+  "problem": "Quarter 2D model: rock 3.2–30 m, lining 3.0–3.2 m, initial stress 1 MPa. Wall force path 1→remaining→0. Activate at 50/65/80% release. Inspect lining pressure and rock wall stress and displacement trends.",
+  "approach": [
+    "System Python INP generator. Rock and lining share nodes at r=3.2 m.",
+    "Analytically consistent wall forces (p=1 MPa) released by REL in stages. Use *Model Change remove/add for lining.",
+    "Fixed 0.20 m thickness. Compare 50/65/80% activation paths and 1/2/4 through-thickness elements with a shared 65% / one-layer baseline.",
+    "abq check → human review and approval → abq run → abq python postprocessing → abq verify"
+  ],
+  "lessons": [
+    "Distinguish cumulative release from remaining support. Record loads, lining activation and output frames at every stage."
+  ],
+  "files": [
+    "README.md",
+    "gen_b04.py",
+    "gen_b04_param.py",
+    "post_b04_path.py",
+    "post_b04_thickness.py",
+    "validation.md"
+  ],
+  "source": "benchmark_b04",
+  "category": "benchmarks",
+  "legacy_id": "u04_release_lining",
+  "limitations": [
+    "This is a shared-node linear elastic model. Timing sensitivity cannot validate separation, slip, fitting or damage evolution. A single mesh comparison is not proof of convergence."
+  ]
+}

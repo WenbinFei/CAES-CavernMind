@@ -1,0 +1,18 @@
+{
+  "id": "lining_specimen",
+  "profile_mode": "summary_only",
+  "title": "Local lining and seal assembly",
+  "category": "specimen, interface, explicit analysis, scale / 局部试件 界面 显式分析 尺度",
+  "units": "No numeric data supplied. Confirm a consistent unit system for each new project.",
+  "reliability_note": "Anonymized method summary only. No original files, solve evidence or engineering acceptance decision.",
+  "transferable": [
+    "Distinguish specimen boundaries from prototype constraints. Check loading timescale, energy and contact response."
+  ],
+  "do_not_copy": [
+    "Do not extrapolate local deformation, capacity or damage parameters directly to a full-scale cavern."
+  ],
+  "open_questions": [
+    "How are truncation and scale effects assessed? What independent evidence checks materials and interfaces?"
+  ],
+  "release_status": "pending_author_review"
+}

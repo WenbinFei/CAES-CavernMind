@@ -1,0 +1,4 @@
+# DSH aliases for this project. Check list_subagent_models before use.
+Flash: {provider: deepseek-account, model: deepseek-flash}
+GPT: {provider: gpt, model: gpt-6.2-sol}
+GPT识图: {provider: gpt-vision, model: gpt-6.2-sol}

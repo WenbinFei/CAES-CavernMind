@@ -1,0 +1,51 @@
+{
+  "id": "c05_portal_frame_and_ss_plate",
+  "title": "Beam portal frame under line load and simply supported shell plate under pressure",
+  "tags": [
+    "梁单元",
+    "B31",
+    "壳单元",
+    "S4R",
+    "截面方向",
+    "线载荷",
+    "简支板",
+    "框架",
+    "beam",
+    "shell",
+    "orientation",
+    "line load",
+    "simply supported plate",
+    "frame"
+  ],
+  "keywords": [
+    "beam",
+    "frame",
+    "shell",
+    "plate",
+    "profile",
+    "orientation",
+    "LineLoad",
+    "simply supported"
+  ],
+  "problem": "Rectangular-section steel frame, 4 m span, 3 m height, 20 kN/m on beam and fixed column bases. Separate 2 m × 1 m × 20 mm steel plate simply supported on four edges under 5 kPa.",
+  "approach": [
+    "BaseWire, RectangularProfile and BeamSection. Set n1 via assignBeamSectionOrientation.",
+    "Uniform LineLoad and EncastreBC at column base vertex sets.",
+    "BaseShell and HomogeneousShellSection. Restrain u3 on edges and in-plane motion at two corners.",
+    "Request SF. Confirm actual force and moment fields."
+  ],
+  "lessons": [
+    "Check version, element and output components. Variable combinations vary.",
+    "Frame and plate are intentionally separate. Still check region count and restraints for disconnected-region warnings.",
+    "Dimension a follows local 1 and b local 2. For x-y frame with n1=(0,0,-1), in-plane bending depth is b."
+  ],
+  "verified": {
+    "completed": true,
+    "increments": 1
+  },
+  "files": [
+    "model.py"
+  ],
+  "source": "seed",
+  "category": "general"
+}

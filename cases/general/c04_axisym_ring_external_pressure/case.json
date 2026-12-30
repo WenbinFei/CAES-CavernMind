@@ -1,0 +1,46 @@
+{
+  "id": "c04_axisym_ring_external_pressure",
+  "title": "Axisymmetric thick ring under external pressure with axial restraint and biased mesh",
+  "tags": [
+    "轴对称",
+    "CAX4R",
+    "压强",
+    "偏置种子",
+    "结构化网格",
+    "Lame",
+    "axisymmetric",
+    "pressure",
+    "biased seeds",
+    "structured mesh"
+  ],
+  "keywords": [
+    "axisymmetric",
+    "ring",
+    "pressure",
+    "bias",
+    "seedEdgeByBias",
+    "lame",
+    "hoop stress"
+  ],
+  "problem": "Steel ring: inner radius 0.5 m, outer radius 0.8 m, height 0.2 m. External pressure 1000 kPa. Zero axial displacement at both ends.",
+  "approach": [
+    "AXISYMMETRIC sketch with x=r and axial y. Draw construction axis first.",
+    "Use seedEdgeByBias toward the inner wall and seedEdgeByNumber axially.",
+    "Set u2=0 on both ends for zero axial strain. Apply outer Pressure."
+  ],
+  "lessons": [
+    "S11 radial, S22 axial, S33 hoop.",
+    "Compare theory at the actual innermost integration-point radius, not the wall. Position differences are not necessarily mesh errors.",
+    "Edge direction sets bias. Check which end is refined after generation."
+  ],
+  "verified": {
+    "hoop_at_innermost_ip_kPa": -3256.3,
+    "lame_hoop_at_bore_kPa": -3282.1,
+    "radial_at_outer_kPa": -993.8
+  },
+  "files": [
+    "model.py"
+  ],
+  "source": "seed",
+  "category": "general"
+}

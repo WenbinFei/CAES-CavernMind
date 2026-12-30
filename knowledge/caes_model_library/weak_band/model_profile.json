@@ -1,0 +1,18 @@
+{
+  "id": "weak_band",
+  "profile_mode": "summary_only",
+  "title": "2D local weak band and surrounding rock",
+  "category": "geological regions, dike, element idealization / 地质分区 岩脉 单元理想化",
+  "units": "No numeric data supplied. Confirm a consistent unit system for each new project.",
+  "reliability_note": "Anonymized method summary only. No original files, solve evidence or engineering acceptance decision.",
+  "transferable": [
+    "Check band intersections, region connectivity and out-of-plane assumptions of neighboring regions."
+  ],
+  "do_not_copy": [
+    "Do not use mixed out-of-plane assumptions as a pure plane-strain benchmark."
+  ],
+  "open_questions": [
+    "Do element families match each region's assumptions? How can real stress concentrations be distinguished from mesh effects?"
+  ],
+  "release_status": "pending_author_review"
+}

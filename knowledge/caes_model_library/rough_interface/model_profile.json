@@ -1,0 +1,18 @@
+{
+  "id": "rough_interface",
+  "profile_mode": "summary_only",
+  "title": "2D irregular excavation contour and interface",
+  "category": "rough interface, contact, mesh, staged unloading / 粗糙界面 接触 网格 分阶段卸荷",
+  "units": "No numeric data supplied. Confirm a consistent unit system for each new project.",
+  "reliability_note": "Anonymized method summary only. No original files, solve evidence or engineering acceptance decision.",
+  "transferable": [
+    "Inspect normals, initial gaps and local mesh along the actual contour. Record release and support activation times separately."
+  ],
+  "do_not_copy": [
+    "Do not assume a geometry algorithm or copy release fractions, contact properties or node labels."
+  ],
+  "open_questions": [
+    "Can the contour be traced? Does installation geometry account for prior deformation?"
+  ],
+  "release_status": "pending_author_review"
+}

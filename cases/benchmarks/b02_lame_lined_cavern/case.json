@@ -1,0 +1,57 @@
+{
+  "id": "b02_lame_lined_cavern",
+  "title": "Thick-walled cylinder: Lamé solution and mesh comparison",
+  "tags": [
+    "Lamé",
+    "厚壁圆筒",
+    "内压",
+    "CPE4",
+    "平面应变",
+    "轴对称等效",
+    "网格收敛",
+    "SI",
+    "thick cylinder",
+    "internal pressure",
+    "plane strain",
+    "axisymmetric equivalent",
+    "mesh convergence"
+  ],
+  "keywords": [
+    "lame",
+    "thick cylinder",
+    "internal pressure",
+    "CPE4",
+    "plane strain",
+    "hoop stress",
+    "convergence"
+  ],
+  "problem": "Radii 2.0 and 2.2 m. Internal pressure 4 MPa, free outer wall, plane strain. Compare hoop, radial and axial stress and inner displacement with Lamé.",
+  "approach": [
+    "System Python directly generates the 2D plane-strain quarter ring (CPE4). The x-y view is a cylinder cross section.",
+    "Symmetry at x=0 and y=0, inner *Dsload 4 MPa, outer arc free. CPE4 S33 is axial stress.",
+    "Fine NTH=64/NR=10 (715 nodes, 640 elements); coarse NTH=32/NR=5 (198 nodes, 160 elements).",
+    "abq check → human review and approval → abq run → abq python postprocessing → abq verify"
+  ],
+  "lessons": [
+    "Check zero normal displacement on symmetry edges, plane strain, unit thickness, pressure direction, coordinates and inner and outer wall locations."
+  ],
+  "files": [
+    "README.md",
+    "gen_b02_ring.py",
+    "post_b02.py",
+    "gen_b02_ring_coarse.py",
+    "make_results_b02_coarse.py",
+    "validation.md",
+    "parametric/README.md",
+    "parametric/generate.py",
+    "parametric/batch_recipe.json",
+    "parametric/params.csv",
+    "parametric/postprocess.py"
+  ],
+  "source": "benchmark_b02",
+  "category": "benchmarks",
+  "legacy_id": "u03_lame_ring",
+  "limitations": [
+    "The script retains stresses by element identifier and uses mean nodal radius, not individual integration-point comparisons. Verify current qualified fine-grid provenance before comparing meshes."
+  ]
+}

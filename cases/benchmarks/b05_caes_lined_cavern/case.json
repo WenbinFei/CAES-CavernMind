@@ -1,0 +1,64 @@
+{
+  "id": "b05_caes_lined_cavern",
+  "title": "Three-layer CAES cavern: pressure, steady conduction and sequential transfer",
+  "tags": [
+    "CAES",
+    "压气储能",
+    "三层衬砌",
+    "钢密封",
+    "混凝土",
+    "围岩",
+    "内压",
+    "Sfilm",
+    "顺序耦合",
+    "CPE4",
+    "DC2D4",
+    "SI",
+    "compressed air energy storage",
+    "steel seal",
+    "concrete lining",
+    "rock",
+    "internal pressure",
+    "sequential coupling"
+  ],
+  "keywords": [
+    "CAES",
+    "lined cavern",
+    "steel liner",
+    "concrete lining",
+    "rock",
+    "internal pressure",
+    "Sfilm",
+    "sequential coupling",
+    "predefined field"
+  ],
+  "problem": "Inner radius 3.0 m, steel seal 5 cm, concrete lining 20 cm, rock to 30 m. Pressure 4 MPa, internal air convection at 50°C (h=50), ground 20°C. Check load sharing, steady temperatures and predefined field transfer.",
+  "approach": [
+    "B05a: plane-strain quarter model (CPE4), three layers at 4 MPa versus a 1D layered Lamé solution.",
+    "B05b-heat: same mesh, DC2D4. Steel inner *Sfilm at sink temperature 50°C, h=50. Outer boundary 20°C. Steady conduction.",
+    "B05b-mech: CPE4, *Temperature, file=b05b_heat in TEMP, then 4 MPa in LOAD.",
+    "abq check → human review and approval → abq run → abq python postprocessing → abq verify"
+  ],
+  "lessons": [
+    "Verify B05a pressure and B05b heat transfer separately before checking temperature import and incremental loading. Do not inspect combined final stress alone."
+  ],
+  "limitations": [
+    "No independent analytical thermal stress validation, transient cycling, interface contact, damage, buckling or gas-tightness validation is included. Reference tables are inputs, not solver receipts."
+  ],
+  "files": [
+    "README.md",
+    "gen_b05a.py",
+    "post_b05a.py",
+    "reference_b05a.py",
+    "gen_b05b_heat.py",
+    "post_b05b_heat.py",
+    "gen_b05b_mech.py",
+    "post_b05b_mech.py",
+    "reference_b05a.json",
+    "reference_b05b_heat.json",
+    "validation.md"
+  ],
+  "source": "benchmark_b05",
+  "category": "benchmarks",
+  "legacy_id": "u05_caes_lined_cavern"
+}

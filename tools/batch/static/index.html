@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>CAES-CavernMind · 批量审批</title>
+<style>
+  :root { --bd:#d8dce3; --bg:#f7f8fa; --fg:#1d232b; --mut:#6b7684; --ok:#1f7a32; --bad:#b3261e; --warn:#8a5a00; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:13px/1.5 "Segoe UI","Microsoft YaHei",system-ui,sans-serif; color:var(--fg); background:var(--bg); }
+  header { padding:12px 16px; background:#fff; border-bottom:1px solid var(--bd); }
+  h1 { margin:0 0 4px; font-size:15px; }
+  .mut { color:var(--mut); }
+  .bar { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:6px; }
+  .pill { padding:2px 8px; border-radius:10px; background:#eef1f5; font-size:12px; }
+  .pill.ok { background:#e2f2e6; color:var(--ok); }
+  .pill.bad { background:#fbe6e5; color:var(--bad); }
+  main { padding:12px 16px 150px; }
+  .banner { margin:0 0 10px; padding:8px 12px; border-radius:4px; }
+  .banner.ok { background:#e2f2e6; color:var(--ok); border:1px solid #b7ddc0; }
+  .banner.bad { background:#fbe6e5; color:var(--bad); border:1px solid #f0c2be; }
+  form.picker { display:flex; gap:8px; align-items:center; margin:0 0 10px; flex-wrap:wrap; }
+  form.picker select { min-width:340px; padding:4px 6px; border:1px solid var(--bd); border-radius:4px; }
+  a.btn { padding:6px 12px; border:1px solid var(--bd); border-radius:4px; background:#fff; color:var(--fg);
+          text-decoration:none; font-size:13px; }
+  a.btn:hover { background:#f2f4f8; }
+  .scope { margin:0 0 10px; padding:6px 10px; background:#eef1f5; border-radius:4px; }
+  table { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--bd); table-layout:auto; }
+  col.w-tag { width:9%; } col.w-stage { width:7%; } col.w-job { width:24%; } col.w-size { width:9%; }
+  col.w-chk { width:14%; } col.w-par { width:14%; } col.w-ref { width:16%; } col.w-st { width:7%; }
+  th, td { padding:6px 8px; border-bottom:1px solid var(--bd); text-align:left; vertical-align:top; }
+  th { background:#f0f2f6; font-weight:600; white-space:nowrap; }
+  td code { word-break:break-all; }
+  td.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  code { font:12px/1.4 Consolas,monospace; }
+  details summary { cursor:pointer; color:#155ea8; }
+  .err { color:var(--bad); font-weight:600; }
+  .warn { color:var(--warn); }
+  .ok { color:var(--ok); }
+  details ul { margin:2px 0 0 16px; padding:0; }
+  footer { position:fixed; left:0; right:0; bottom:0; background:#fff; border-top:1px solid var(--bd); padding:10px 16px; }
+  footer .row { display:flex; gap:8px; align-items:flex-start; }
+  textarea { flex:1; min-height:54px; max-height:160px; padding:6px 8px; border:1px solid var(--bd);
+             border-radius:4px; font:13px/1.4 inherit; resize:vertical; }
+  button { padding:7px 14px; border:1px solid var(--bd); border-radius:4px; background:#fff; cursor:pointer; font-size:13px; }
+  button:hover { background:#f2f4f8; }
+  button:disabled { opacity:.45; cursor:not-allowed; }
+  button.ok { background:#1f7a32; border-color:#1f7a32; color:#fff; }
+  button.bad { background:#b3261e; border-color:#b3261e; color:#fff; }
+  .ack { display:block; margin:8px 0 0; color:var(--fg); }
+  .runset { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:0 0 8px; padding:6px 10px;
+            background:#f4f6fa; border:1px solid var(--bd); border-radius:4px; }
+  .runset input[type=number] { width:64px; padding:3px 6px; border:1px solid var(--bd); border-radius:4px; }
+  .hint { margin:8px 0 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>批量审批 <span class="mut">{{BID}}</span></h1>
+  <div class="mut">{{SUB}}</div>
+  <div class="bar">
+    <span class="pill">{{MODE}}</span>
+    <span class="pill">本波阶段: {{STAGE}}</span>
+    <span class="pill">{{COUNT}}</span>
+    <span class="pill {{DECCLS}}">{{DEC}}</span>
+  </div>
+</header>
+<main>
+  <form class="picker" method="get" action="/">
+    <input type="hidden" name="id" value="{{ID}}">
+    <label>模型: <select name="v" onchange="this.form.submit()">{{OPTIONS}}</select></label>
+    <button type="submit">切换</button>
+    <span class="mut">选一个模型只看它自己的 INP；选“全部模型”可一次批完整批。</span>
+    <a class="btn" href="{{RELOAD}}">刷新本页</a>
+  </form>
+  <div class="scope">当前范围：<b>{{SCOPE_LABEL}}</b> —— 下面的批准 / 退回只作用于这个范围。</div>
+  {{BANNER}}
+  <table>
+    <colgroup><col class="w-tag"><col class="w-stage"><col class="w-job"><col class="w-size">
+      <col class="w-chk"><col class="w-par"><col class="w-ref"><col class="w-st"></colgroup>
+    <thead><tr><th>tag</th><th>阶段</th><th>作业 / 文件</th><th>规模</th><th>体检</th><th>参数</th><th>上游引用</th><th>状态</th></tr></thead>
+    <tbody>
+{{ROWS}}
+    </tbody>
+  </table>
+  <p class="mut hint">
+    批准写入 <code>.abq/review.json</code>（与预览面板同一份台账），<code>abq run</code> 逐个核对文件指纹；
+    文件一旦改动，批准自动失效，需要重新 build 并重新审批。<br>
+    想看几何/边界/接触：用预览面板 <a href="http://127.0.0.1:{{PREVIEW_PORT}}/" target="_blank" rel="noopener">http://127.0.0.1:{{PREVIEW_PORT}}/</a>
+    （一次只开一个模型，先关掉上一个）。
+  </p>
+</main>
+<footer>
+  <form method="post" action="/decide">
+    <input type="hidden" name="id" value="{{ID}}">
+    <input type="hidden" name="token" value="{{TOKEN}}">
+    <input type="hidden" name="resource_snapshot" value="{{RESOURCE_SNAPSHOT}}">
+    <input type="hidden" name="snapshot" value="{{SNAPSHOT}}">
+    <input type="hidden" name="scope" value="{{SEL}}">
+    <div class="runset">
+      <b>这次怎么跑：</b>
+      <label>同时运行的链数 <input type="number" name="jobs" min="1" max="{{MAX_JOBS}}" step="1" value="{{JOBS}}"></label>
+      <label>每个作业核数（全局） <input type="number" name="cpus" min="1" max="{{MAX_CPUS}}" step="1" value="{{CPUS}}" placeholder="{{PLAN_CPUS}}"></label>
+      {{STAGE_RESOURCES}}
+      <span class="mut">链数是并发上限，同一工况的阶段串行执行。核数留空取消对应覆盖，阶段设置优先于本页全局设置，再沿用计划。<br>本批最多 {{MAX_JOBS}} 条并发链，每作业最多 {{MAX_CPUS}} 核，超过时不会正式派发。单/双精度仅用于显式动力步；求解器默认不等于指定单精度。命令行临时覆盖不回写本页。</span>
+      <button type="submit" name="decision" value="settings">只保存参数</button>
+    </div>
+    <div class="row">
+      <textarea name="note" placeholder="总体意见（退回或有未完成检查项时必填）。请注明相关作业、缺项和补查依据。">{{NOTE}}</textarea>
+      <button class="ok" type="submit" name="decision" value="approved" {{DISABLE}}>{{BTN}}</button>
+      <button class="bad" type="submit" name="decision" value="rejected">{{BTN2}}</button>
+    </div>
+    {{ACK}}
+  </form>
+</footer>
+</body>
+</html>

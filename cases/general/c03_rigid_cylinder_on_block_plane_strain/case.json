@@ -1,0 +1,54 @@
+{
+  "id": "c03_rigid_cylinder_on_block_plane_strain",
+  "title": "Plane-strain analytical rigid cylinder on an elastic block: Hertz line contact",
+  "tags": [
+    "接触",
+    "解析刚性面",
+    "参考点",
+    "平面应变",
+    "Hertz",
+    "线接触",
+    "CPE4R",
+    "位移控制",
+    "contact",
+    "analytical rigid surface",
+    "reference point",
+    "plane strain",
+    "line contact",
+    "displacement control"
+  ],
+  "keywords": [
+    "contact",
+    "analytical rigid",
+    "reference point",
+    "hertz",
+    "line contact",
+    "cylinder",
+    "indenter",
+    "CPRESS"
+  ],
+  "problem": "Frictionless rigid cylinder radius 0.05 m indenting a 0.20 m × 0.10 m block (E=1000000 kPa, ν=0.3) by 2 mm. Find peak contact pressure.",
+  "approach": [
+    "ANALYTIC_RIGID_SURFACE with two quarter arcs for a semicircle.",
+    "Create a punch reference point and prescribe translations and rotations there.",
+    "Face the rigid surface toward the block (side2Edges for this sketch).",
+    "Secondary block top, 4 mm mesh. Check patch resolution and peak error separately."
+  ],
+  "lessons": [
+    "Check target geometry requirements before reusing the split arc.",
+    "Check normals, gaps, activation and extraction location before reversing a surface for unusual reaction or CPRESS.",
+    "Under displacement control force is a result. Read reference point reaction per thickness for the Hertz comparison.",
+    "Hertz line contact: a=√(4PR/(πE*)), p0=2P/(πa), E*=E/(1−ν²)."
+  ],
+  "verified": {
+    "force_kN_per_m": 1046.65,
+    "cpress_max_kPa": 84970.6,
+    "hertz_p0_kPa": 85567.0,
+    "error_percent": -0.7
+  },
+  "files": [
+    "model.py"
+  ],
+  "source": "seed",
+  "category": "general"
+}

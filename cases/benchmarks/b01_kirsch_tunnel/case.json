@@ -1,0 +1,59 @@
+{
+  "id": "b01_kirsch_tunnel",
+  "title": "Circular tunnel: Kirsch solution and nodal reaction release",
+  "tags": [
+    "隧道",
+    "Kirsch",
+    "应力释放",
+    "节点反力",
+    "CPE4R",
+    "平面应变",
+    "粗细网格对照",
+    "SI",
+    "tunnel",
+    "stress release",
+    "nodal reaction",
+    "plane strain",
+    "mesh comparison"
+  ],
+  "keywords": [
+    "kirsch",
+    "tunnel",
+    "excavation",
+    "stress release",
+    "nodal reaction",
+    "CPE4R",
+    "plane strain",
+    "mesh comparison"
+  ],
+  "problem": "Radius 3 m, hydrostatic compression 1 MPa, E=10 GPa, ν=0.25. Extract reactions from a restrained wall, release from 1 to 0 and check hoop stress and radial displacement against Kirsch.",
+  "approach": [
+    "System Python generator gen_b01.py, not CAE. Quarter annulus with outer radius 300 m (100a).",
+    "HOLD: initial σ11=σ22=−1 MPa, σ33=−0.5 MPa. Restrain the wall and extract RF.",
+    "RELEASE: remove wall restraints, apply extracted nodal forces and reduce REL from 1 to 0.",
+    "Fine NTH=64/NR=60. Coarse NTH=32/NR=30 uses analytically consistent nodal forces released in one step.",
+    "abq check → human review and approval → abq run → abq python postprocessing → abq verify"
+  ],
+  "lessons": [
+    "Check HOLD reaction instances, signs, degrees of freedom and coverage. Check boundaries and net loads before and after RELEASE to prevent double-counting restraints and support forces."
+  ],
+  "files": [
+    "README.md",
+    "gen_b01.py",
+    "extract_b01_rf.py",
+    "make_release.py",
+    "rf_to_cload.py",
+    "post_b01.py",
+    "gen_b01_coarse.py",
+    "post_b01_coarse.py",
+    "make_results_coarse.py",
+    "validation.md",
+    "results.md"
+  ],
+  "source": "benchmark_b01",
+  "category": "benchmarks",
+  "legacy_id": "u01_kirsch_tunnel_release",
+  "limitations": [
+    "The fine mesh uses HOLD reactions; the coarse mesh uses analytically consistent nodal forces. Both discretization and load construction change. Do not attribute the entire difference to mesh size."
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "c01_solid_cantilever_pressure_gravity",
+  "title": "3D solid cantilever under pressure and gravity",
+  "tags": [
+    "静力",
+    "三维实体",
+    "C3D8I",
+    "重力",
+    "压强",
+    "分区",
+    "结构化网格",
+    "m-t-s",
+    "static",
+    "solid",
+    "gravity",
+    "pressure",
+    "partition",
+    "structured mesh"
+  ],
+  "keywords": [
+    "cantilever",
+    "solid",
+    "static",
+    "gravity",
+    "pressure",
+    "partition",
+    "beam"
+  ],
+  "problem": "Concrete cantilever 2 m × 0.3 m × 0.4 m, fixed at one end under 50 kPa top pressure and self-weight. Find end deflection and reactions.",
+  "approach": [
+    "Extrude a sketch, partition at midspan and use a structured C3D8I mesh with eight layers through depth.",
+    "Use getByBoundingBox on the instance for assembly sets and surfaces.",
+    "Export beam_demo.inp. After approval and solution run abq python post.py beam_demo --expect result.json for mean U2 at the midspan bottom edge, reactions and other outputs."
+  ],
+  "lessons": [
+    "2.5 t/m³ equals 2500 kg/m³. Keep all inputs consistent.",
+    "Check gravity, pressure resultants, reactions and span/depth. Assess mesh and shear effects for the target.",
+    "Historical tip_deflection_m differs from mid_deflection returned by post.py. Extract U2 at the specified z=L tip point or set separately."
+  ],
+  "verified": {
+    "tip_deflection_m": 0.000772,
+    "theory_euler_plus_shear_m": 0.000776,
+    "reaction_kN": 35.88,
+    "theory_reaction_kN": 35.88
+  },
+  "files": [
+    "model.py",
+    "post.py"
+  ],
+  "source": "seed",
+  "category": "general"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "thermal_cycle",
+  "profile_mode": "summary_only",
+  "title": "3D sequential thermomechanical analysis",
+  "category": "temperature field, heat transfer, construction state, operating cycles / 温度场 传热 施工状态 运行循环",
+  "units": "No numeric data supplied. Confirm a consistent unit system for each new project.",
+  "reliability_note": "Anonymized method summary only. No original files, solve evidence or engineering acceptance decision.",
+  "transferable": [
+    "Trace final construction state and temperature history separately. Check target instances, spatial mapping and time range."
+  ],
+  "do_not_copy": [
+    "Do not copy operating curves, material identities, increments or job names. Input declarations do not prove successful import."
+  ],
+  "open_questions": [
+    "How do the final upstream and initial downstream frames compare? Does temperature cover all target nodes and operating periods?"
+  ],
+  "release_status": "pending_author_review"
+}

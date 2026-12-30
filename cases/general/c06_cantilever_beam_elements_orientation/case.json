@@ -1,0 +1,46 @@
+{
+  "id": "c06_cantilever_beam_elements_orientation",
+  "title": "Tip-loaded beam cantilever: section dimensions and bending direction",
+  "tags": [
+    "梁单元",
+    "B33",
+    "悬臂梁",
+    "截面方向",
+    "集中力",
+    "反力矩",
+    "beam",
+    "cantilever",
+    "orientation",
+    "concentrated force",
+    "reaction moment"
+  ],
+  "keywords": [
+    "beam",
+    "cantilever",
+    "B33",
+    "orientation",
+    "RectangularProfile",
+    "RM",
+    "tip load"
+  ],
+  "problem": "Cantilever length 4 m, rectangle a=0.2 m, b=0.4 m, downward tip force 10 kN, E=206000000 kPa.",
+  "approach": [
+    "Wire along x, n1=(0,0,-1), 20 B33 Euler beam elements.",
+    "Compare directional tip deflection with PL³/(3EI). Bending depth b, I=a·b³/12."
+  ],
+  "lessons": [
+    "The historical 0.000970874 m agrees with PL³/(3EI) using I=a·b³/12 and depth b.",
+    "B33 omits shear deformation for Euler comparisons. B31 includes shear deflection.",
+    "Check moment fields, components and signs in the target release. Analytical magnitude P·L=40 kN·m."
+  ],
+  "verified": {
+    "tip_deflection_m": 0.000970874,
+    "theory_m": 0.000970874,
+    "root_moment_kNm": 40.0
+  },
+  "files": [
+    "model.py"
+  ],
+  "source": "seed",
+  "category": "general"
+}

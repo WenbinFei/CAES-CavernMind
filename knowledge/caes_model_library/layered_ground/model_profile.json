@@ -1,0 +1,18 @@
+{
+  "id": "layered_ground",
+  "profile_mode": "summary_only",
+  "title": "2D layered ground and composite lining",
+  "category": "plane strain, in situ stress, excavation, support / 平面应变 地应力 开挖 支护",
+  "units": "No numeric data supplied. Confirm a consistent unit system for each new project.",
+  "reliability_note": "Anonymized method summary only. No original files, solve evidence or engineering acceptance decision.",
+  "transferable": [
+    "Trace material definitions to assigned regions. Check consistency of layered self-weight and initial stress."
+  ],
+  "do_not_copy": [
+    "Material definition count does not establish stratum count. An exported deck is not a completed solve."
+  ],
+  "open_questions": [
+    "Is every region assigned? Are surface and lateral constraints consistent with assumptions?"
+  ],
+  "release_status": "pending_author_review"
+}

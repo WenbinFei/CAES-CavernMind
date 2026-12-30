@@ -1,0 +1,20 @@
+{
+  "id": "example_ring_v1",
+  "title": "Example: ring under internal pressure (profile format only)",
+  "category": "2D / plane strain / internal pressure / 二维 / 平面应变 / 内压",
+  "source_dir": "knowledge/caes_model_library/example_ring/source_model",
+  "source_file": "ring.inp",
+  "units": "m, N, Pa, kg/m³ (example; check the source deck)",
+  "reliability": "D",
+  "reliability_note": "Format only. No source file, solve record or independent check supplied.",
+  "transferable": [
+    "How to check symmetry planes and pressure direction"
+  ],
+  "do_not_copy": [
+    "Never use radius, wall thickness, material or loads as defaults for other projects."
+  ],
+  "open_questions": [
+    "Have original inputs, output locations and independent references been checked individually?"
+  ],
+  "release_status": "pending_author_review"
+}

@@ -1,0 +1,53 @@
+{
+  "id": "b03_thermal_bar",
+  "title": "Uniform heating: thermal stress under three restraints",
+  "tags": [
+    "热应力",
+    "热膨胀",
+    "C3D8",
+    "CPE4",
+    "平面应变",
+    "全约束",
+    "SI",
+    "thermal stress",
+    "expansion",
+    "plane strain",
+    "full restraint"
+  ],
+  "keywords": [
+    "thermal stress",
+    "expansion",
+    "restrained bar",
+    "plane strain",
+    "C3D8",
+    "CPE4",
+    "thermal strain"
+  ],
+  "problem": "Steel bar/block, E=200 GPa, ν=0.3, α=0.000012 /K, uniform rise 50 K. Compare stress, displacement and reactions under three restraints.",
+  "approach": [
+    "Direct system Python generation of b03_bar.inp, b03_2d.inp and b03_2d_fixed.inp, not CAE.",
+    "1D/3D bar: 10 C3D8, U1=0 at both x ends, symmetry at y=0 and z=0, σxx=−120 MPa.",
+    "2D x restraint: 10×2 CPE4, U1=0 at both x ends, symmetry at y=0, y expansion free. σxx=σzz=−171.43 MPa.",
+    "2D triaxial restraint: 10×2 CPE4, U1=U2=0 at every node, σxx=σyy=σzz=−300 MPa.",
+    "abq check → human review and approval → abq run → abq python postprocessing → abq verify"
+  ],
+  "lessons": [
+    "Distinguish uniaxial restraint, added plane-strain restraint and restraint in all directions. Check free displacements and reactions separately."
+  ],
+  "files": [
+    "README.md",
+    "gen_b03.py",
+    "post_b03.py",
+    "gen_b03_2d.py",
+    "post_b03_2d.py",
+    "gen_b03_2d_fixed.py",
+    "post_b03_2d_fixed.py",
+    "validation.md"
+  ],
+  "source": "benchmark_b03",
+  "category": "benchmarks",
+  "legacy_id": "u02_thermal_restraint",
+  "limitations": [
+    "Boundary-only and all-node restraints differ. Uniform heating does not validate transient temperature transfer."
+  ]
+}

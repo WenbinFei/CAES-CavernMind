@@ -1,0 +1,51 @@
+{
+  "id": "c02_punch_on_block_frictional_contact",
+  "title": "Plane-strain frictional punch on a soft base in two steps",
+  "tags": [
+    "接触",
+    "摩擦",
+    "平面应变",
+    "CPE4R",
+    "面-面接触",
+    "位移控制",
+    "局部加密",
+    "PartitionFaceBySketch",
+    "contact",
+    "friction",
+    "plane strain",
+    "surface-to-surface",
+    "displacement control",
+    "refinement"
+  ],
+  "keywords": [
+    "contact",
+    "friction",
+    "punch",
+    "plane strain",
+    "surface-to-surface",
+    "two steps",
+    "refine"
+  ],
+  "problem": "Steel punch width 0.06 m, soft base 0.20 m × 0.10 m, friction coefficient 0.3 and downward top displacement 0.5 mm.",
+  "approach": [
+    "PartitionFaceBySketch below the punch, with local seedEdgeBySize refinement.",
+    "Stiffer punch bottom is main. Softer, finer base top is secondary.",
+    "Establish contact at 0.01 mm in step 1, then use setValuesInStep to reach 0.5 mm.",
+    "Request CSTRESS and CDISP."
+  ],
+  "lessons": [
+    "This example uses a small seating displacement. Historical increment counts are not criteria.",
+    "Check punch and base sides and directions separately. Balance applied and support resultants. Do not equate summed positives with transferred force.",
+    "Locate corner peaks and check mesh sensitivity and contact distribution."
+  ],
+  "verified": {
+    "increments": 12,
+    "cutbacks": 0,
+    "transmitted_force_kN_per_m": 579.97
+  },
+  "files": [
+    "model.py"
+  ],
+  "source": "seed",
+  "category": "general"
+}
